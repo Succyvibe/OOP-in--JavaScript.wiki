@@ -117,7 +117,7 @@ gender: "female",
 age: 24
 }
 
-```.
+```
 
 Now that we can create a basic object, let's look at how to access the properties of an object to get the values of each key. This is very important because every developer will need to get the values of an object in order to add some functionality or when implementing logic in your code.
 
@@ -142,6 +142,7 @@ const person = {
 };
 
 ```
+
 To get the value of the name property in the person object, we start by writing the name of the object and then a dot (.) followed by the name of the property we want to access.
 
 // accessing property
@@ -160,7 +161,8 @@ Here is the syntax of the bracket notation.
 
 objectName["propertyName"]
 
-For example,
+For example
+
 ```
 const person = { 
     name: 'Success', 
@@ -181,6 +183,7 @@ To get the value of the name property in the person object using the bracket not
 
 ```
 console.log(person["name"]); // this will display the value Success in the console.
+
 ```
 
 #### Creating a method in an Object
