@@ -52,7 +52,15 @@ Another important thing to note is that while grouping objects with the same qua
 #### Creating basic Object
 We are going to be the basic object of different users of a particular product.
 
-`let user = {firstName: "Sucess",lastName: "Ibekwe", gender: "male", age: 26};`
+```
+let user = {
+ firstName: "Sucess",
+ lastName: "Ibekwe", 
+ gender: "male", 
+ age: 26
+};
+
+```
 
 The code above is basically how an object is created, we start by declaring the name of our object which in this case is "user", and we set it equal to the different properties.
 
