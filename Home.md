@@ -97,26 +97,54 @@ A method is a special type of property in an object, they act like a regular fun
 
 let's create a method for our dog object that will return the name of the dog and the breed.
 
-`let dog = {name: "Spot", breed: "caucasian", numLegs: 4, sayName: function(){return "The name of this dog is " + dog.name + " and it's a " + dog.breed + " breed.";} }`
+```
+let dog = {
+name: "Spot",
+breed: "caucasian",
+numLegs: 4, 
+sayName: function(){
+return "The name of this dog is " + dog.name + " and it's a " + dog.breed + " breed.";
+} 
+}
+
+```
 
 We just added a method to our dog object and whenever that method is called the function will run. just as we can access other properties in an object we can also access methods in an object using the dot notation like so:
 
 `dog.sayName` 
 
-`console.log(dog.sayName) // This will print "The name of this dog is Spot and it's a caucasian breed." to the browser console`
+```
+console.log(dog.sayName) // This will print "The name of this dog is Spot and it's a caucasian breed." to the browser console.
+
+```
 
  As an exercise create your own method that will print the name of the dog and the number of legs i.e "The name of this dog is Spot and it has 4 legs"
 
 #### Introducing the _this_ keyword into our object
+
 The _this_ keyword is a very important tool when writing code in OOP. it is used to make our code more reusable. If you don't understand the concept of the _this_ keyword I would recommend you study it [drop link], but to go further in this article, just know that the _this_ keyword points to the object that is calling the method.
 
  let's see an example of how the _this_ keyword is used using our dog object.
 
-`let dog = {name: "Spot", breed: "caucasian", numLegs: 4, sayName: function(){return "The name of this dog is " + this.name + " and it's a " + this.breed + " breed.";} }`
+```
+let dog = {
+name: "Spot", 
+breed: "caucasian", 
+numLegs: 4, 
+sayName: function(){
+return "The name of this dog is " + this.name + " and it's a " + this.breed + " breed.";
+} 
+}
 
-In the sayName method, we replaced the dog.name to this.name, and the dog.breed to this.breed. if we run the function in the console we would still get the same result as the previous one
+```
 
-`console.log(dog.sayName)// this will still print "The name of this dog is Spot and it's a caucasian breed." to the browser console`. Since it's the dog object that is calling the sayName method, the _this_ keyword would point to the dog object
+In the sayName method, we replaced the `dog.name` to `this.name`, and the `dog.breed` to `this.breed`. if we run the function in the console we would still get the same result as the previous one
+
+```
+console.log(dog.sayName)// this will still print "The name of this dog is Spot and it's a caucasian breed." to the browser console
+
+```. 
+Since it's the dog object that is calling the `sayName` method, the _this_ keyword would point to the dog object
 
 #### Why is it important to use _this_ keyword `this.name` rather than manually using the object name to access the property like this `dog.name`?
 
@@ -124,9 +152,18 @@ One major importance of the _this_ keyword is that it makes our code reusable. I
 
 let's look at an example. Let's change the name of our previous object from dog to pet and call the method using the new object name.
 
-`
-let pet = {name: "Spot", breed: "caucasian", numLegs: 4, sayName: function(){return "The name of this dog is " + dog.name + " and it's a " + dog.breed + " breed.";} console.log(pet.sayName)// this will print "ReferenceError: dog is not defined" }
-`
+```
+let pet = {
+name: "Spot", 
+breed: "caucasian", 
+numLegs: 4, 
+sayName: function(){
+return "The name of this dog is " + dog.name + " and it's a " + dog.breed + " breed.";
+} 
+console.log(pet.sayName)// this will print "ReferenceError: dog is not defined" 
+}
+
+```
 To be able to get the correct result we would need to change all the code referencing dog to pet.
 
 
@@ -134,9 +171,18 @@ Moreover when we use the _this_ keyword if the name of the object changes from d
 
 let's still look at an example. Let's change the name of our previous object from dog to pet and call the method using the new object name.
 
-`
-let pet = {name: "Spot", breed: "caucasian", numLegs: 4, sayName: function(){return "The name of this dog is " + this.name + " and it's a " + this.breed + " breed.";} console.log(pet.sayName)// this will not throw any error, it will print "The name of this dog is Spot and it's a caucasian breed." to the console}
-`
+```
+let pet = {
+name: "Spot", 
+breed: "caucasian", 
+numLegs: 4, 
+sayName: function(){
+return "The name of this dog is " + this.name + " and it's a " + this.breed + " breed.";
+} 
+console.log(pet.sayName)// this will not throw any error, it will print "The name of this dog is Spot and it's a caucasian breed." to the console
+}
+
+```
 
 You will appreciate the _this_ keyword as move on to create an object using the Constructor function.
 
@@ -147,11 +193,14 @@ A constructor is simply a function, like every normal function in JavaScript but
 ##### How to create a Constructor function
 
 
+```
 function Dog() {
   this.name = "Albert";
   this.color = "blue";
   this.numLegs = 2;
 }
+
+```
 
 
 
